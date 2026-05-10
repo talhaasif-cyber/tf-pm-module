@@ -2,7 +2,7 @@ import type {
   Property, WorkOrder, RentRecord, Appliance,
   UtilityBill, STRDayData, STRBooking,
   STRDiscount, STRRatePreview, FinancialRow,
-  WOTimelineStep,
+  WOTimelineStep, Tenant, Lease, PPMTask,
 } from '@/types';
 
 // ─── Properties ───────────────────────────────────────────────────────────────
@@ -13,6 +13,46 @@ export const PROPERTIES: Property[] = [
   { id:'PROP-004', name:'Desert Retreat', location:'AlUla, KSA', type:'Residential', mode:'str', owner:'Nora Al-K.', tenant:'Lisa Tanaka', rate:'SAR 2,200/night', leaseEnd:'—', status:'Active STR', statusType:'str',    img:'🏜️', occupancy:88,  income:'SAR 42,800' },
   { id:'PROP-005', name:'Corniche Apt', location:'Al Hamra, JED', type:'Residential', mode:'ltr', owner:'Fahad Al-S.', tenant:'—', rate:'SAR 8,500/mo', leaseEnd:'Vacant', status:'Vacant', statusType:'vacant', img:'🌊', occupancy:0,   income:'SAR 0' },
   { id:'PROP-006', name:'Unit 12B', location:'Al Nakheel, RYD', type:'Residential', mode:'ltr', owner:'Khalid Al-M.', tenant:'Khalid Al-Dosari', rate:'SAR 8,500/mo', leaseEnd:'Aug 30, 2026', status:'Overdue', statusType:'danger', img:'🏘️', occupancy:100, income:'SAR 0' },
+];
+
+// ─── Tenants ──────────────────────────────────────────────────────────────────
+export const TENANTS: Tenant[] = [
+  { id:'TEN-001', name:'Ahmed Al-Rashidi',  avatar:'👨', phone:'+966 50 412 8810', email:'ahmed.r@example.sa',    property:'Villa 14B',        unit:'Whole Villa', type:'LTR Residential', typeTag:'ltr',    moveIn:'Jan 1, 2025',  balance:'SAR 0',      balanceState:'clear',   status:'In Good Standing', statusType:'success' },
+  { id:'TEN-002', name:'Al-Noor Trading Co.',avatar:'🏢', phone:'+966 11 488 2030',  email:'ops@alnoor.sa',         property:'Office Unit 3A',   unit:'Floor 3',     type:'LTR Commercial',  typeTag:'info',   moveIn:'Apr 1, 2024',  balance:'SAR 0',      balanceState:'clear',   status:'In Good Standing', statusType:'success' },
+  { id:'TEN-003', name:'Khalid Al-Dosari',  avatar:'👨', phone:'+966 55 219 0671', email:'k.dosari@example.sa',   property:'Unit 12B',         unit:'Apt 12B',     type:'LTR Residential', typeTag:'ltr',    moveIn:'Sep 1, 2024',  balance:'SAR 8,500',  balanceState:'overdue', status:'Rent Overdue',     statusType:'danger' },
+  { id:'TEN-004', name:'Hassan Ibrahim',    avatar:'👨', phone:'+966 53 110 4422', email:'h.ibrahim@example.sa',  property:'Villa 3A',         unit:'Whole Villa', type:'LTR Residential', typeTag:'ltr',    moveIn:'Feb 1, 2025',  balance:'SAR 10,000', balanceState:'due',     status:'Payment Due',      statusType:'warning' },
+  { id:'TEN-005', name:'Fatima Zahra',      avatar:'👩', phone:'+966 56 705 3398', email:'f.zahra@example.sa',    property:'Unit 7C',          unit:'Apt 7C',      type:'LTR Residential', typeTag:'ltr',    moveIn:'Jun 1, 2024',  balance:'SAR 180',    balanceState:'overdue', status:'Utilities Overdue',statusType:'warning' },
+  { id:'TEN-006', name:'Sarah Mansour',     avatar:'👩', phone:'+966 50 902 1145', email:'s.mansour@example.sa',  property:'Unit 9A',          unit:'Apt 9A',      type:'LTR Residential', typeTag:'ltr',    moveIn:'Mar 15, 2026', balance:'SAR 0',      balanceState:'clear',   status:'New Tenant',       statusType:'info' },
+  { id:'TEN-007', name:'Chen Wei',          avatar:'🧳', phone:'+86 138 0013 8000',email:'chen.w@guest.air',      property:'Sky Suite 14B',    unit:'STR Booking', type:'STR Guest',       typeTag:'airbnb', moveIn:'May 2, 2026',  balance:'SAR 0',      balanceState:'clear',   status:'Checked Out',      statusType:'success' },
+  { id:'TEN-008', name:'Fatima Al-Zahra',   avatar:'🧳', phone:'+966 50 700 1133', email:'fatima.az@guest.dir',   property:'Sky Suite 14B',    unit:'STR Booking', type:'STR Guest',       typeTag:'direct', moveIn:'May 8, 2026',  balance:'SAR 0',      balanceState:'clear',   status:'Active Guest',     statusType:'active' },
+  { id:'TEN-009', name:'James Miller',      avatar:'🧳', phone:'+1 415 555 0182',  email:'james.m@guest.air',     property:'Sky Suite 14B',    unit:'STR Booking', type:'STR Guest',       typeTag:'airbnb', moveIn:'May 15, 2026', balance:'SAR 5,050',  balanceState:'due',     status:'Upcoming',         statusType:'def' },
+  { id:'TEN-010', name:'Lisa Tanaka',       avatar:'🧳', phone:'+81 90 1234 5678', email:'l.tanaka@guest.air',    property:'Desert Retreat',   unit:'STR Booking', type:'STR Guest',       typeTag:'airbnb', moveIn:'May 10, 2026', balance:'SAR 0',      balanceState:'clear',   status:'Active Guest',     statusType:'active' },
+  { id:'TEN-011', name:'Wei Zhang',         avatar:'🧳', phone:'+86 139 8800 6622',email:'w.zhang@guest.dir',     property:'Garden Villa',     unit:'STR Booking', type:'STR Guest',       typeTag:'direct', moveIn:'May 6, 2026',  balance:'SAR 0',      balanceState:'clear',   status:'Active Guest',     statusType:'active' },
+  { id:'TEN-012', name:'Priya Sharma',      avatar:'🧳', phone:'+91 98 7654 3210', email:'p.sharma@guest.dir',    property:'Sky Suite 14B',    unit:'STR Booking', type:'STR Guest',       typeTag:'direct', moveIn:'May 28, 2026', balance:'SAR 2,940',  balanceState:'due',     status:'Upcoming',         statusType:'def' },
+];
+
+// ─── Leases ───────────────────────────────────────────────────────────────────
+export const LEASES: Lease[] = [
+  { id:'LSE-2024-014', property:'Villa 14B',      tenant:'Ahmed Al-Rashidi',   type:'Residential', startDate:'Jan 1, 2025',  endDate:'Dec 31, 2026', monthlyRent:'SAR 12,500', deposit:'SAR 25,000', daysToExpiry:234, renewalStatus:'Not yet sent',    status:'Active',        statusType:'success' },
+  { id:'LSE-2024-003', property:'Office Unit 3A', tenant:'Al-Noor Trading',     type:'Commercial',  startDate:'Apr 1, 2024',  endDate:'Mar 31, 2027', monthlyRent:'SAR 22,000', deposit:'SAR 66,000', daysToExpiry:324, renewalStatus:'Not yet sent',    status:'Active',        statusType:'success' },
+  { id:'LSE-2024-018', property:'Unit 12B',       tenant:'Khalid Al-Dosari',    type:'Residential', startDate:'Sep 1, 2024',  endDate:'Aug 30, 2026', monthlyRent:'SAR 8,500',  deposit:'SAR 17,000', daysToExpiry:111, renewalStatus:'Pending PM',      status:'Active',        statusType:'success' },
+  { id:'LSE-2025-002', property:'Villa 3A',       tenant:'Hassan Ibrahim',      type:'Residential', startDate:'Feb 1, 2025',  endDate:'Jul 1, 2026',  monthlyRent:'SAR 10,000', deposit:'SAR 20,000', daysToExpiry:51,  renewalStatus:'Renewal sent',    status:'Expiring Soon', statusType:'warning' },
+  { id:'LSE-2024-021', property:'Unit 7C',        tenant:'Fatima Zahra',        type:'Residential', startDate:'Jun 1, 2024',  endDate:'Jun 30, 2026', monthlyRent:'SAR 7,500',  deposit:'SAR 15,000', daysToExpiry:50,  renewalStatus:'Awaiting tenant', status:'Expiring Soon', statusType:'warning' },
+  { id:'LSE-2026-005', property:'Unit 9A',        tenant:'Sarah Mansour',       type:'Residential', startDate:'Mar 15, 2026', endDate:'Mar 14, 2027', monthlyRent:'SAR 7,000',  deposit:'SAR 14,000', daysToExpiry:307, renewalStatus:'Not yet sent',    status:'Active',        statusType:'success' },
+  { id:'LSE-2025-009', property:'Villa Al-Nakheel', tenant:'Owner-Managed',     type:'Residential', startDate:'Jan 1, 2025',  endDate:'Dec 31, 2025', monthlyRent:'—',          deposit:'—',          daysToExpiry:-131,renewalStatus:'Owner moved in',  status:'Expired',       statusType:'def' },
+];
+
+// ─── PPM (Planned Preventive Maintenance) ────────────────────────────────────
+export const PPM_TASKS: PPMTask[] = [
+  { id:'PPM-001', asset:'Central AC',       property:'Villa 14B',       taskType:'Quarterly Service & Filter Clean',  category:'HVAC',     frequency:'Quarterly',   lastDone:'Apr 12, 2026', nextDue:'May 12, 2026',  daysUntilDue:1,   vendor:'CoolTech HVAC',     estCost:'SAR 400',   status:'Due Soon',  statusType:'warning' },
+  { id:'PPM-002', asset:'Elevator',         property:'Office Unit 3A',  taskType:'Semi-Annual Safety Inspection',     category:'Safety',   frequency:'Semi-Annual', lastDone:'Mar 5, 2026',  nextDue:'Sep 5, 2026',   daysUntilDue:117, vendor:'Otis Service',      estCost:'SAR 1,200', status:'Scheduled', statusType:'info' },
+  { id:'PPM-003', asset:'Fire Suppression', property:'Office Unit 3A',  taskType:'Annual Fire Safety Certification',  category:'Safety',   frequency:'Annual',      lastDone:'Jan 20, 2026', nextDue:'Jan 20, 2027',  daysUntilDue:254, vendor:'SafetyFirst KSA',   estCost:'SAR 2,800', status:'Scheduled', statusType:'info' },
+  { id:'PPM-004', asset:'Central AC',       property:'Unit 12B',        taskType:'Quarterly Service & Filter Clean',  category:'HVAC',     frequency:'Quarterly',   lastDone:'Feb 8, 2026',  nextDue:'May 8, 2026',   daysUntilDue:-3,  vendor:'CoolTech HVAC',     estCost:'SAR 400',   status:'Overdue',   statusType:'danger' },
+  { id:'PPM-005', asset:'Smart Lock',       property:'Sky Suite 14B',   taskType:'Battery Replacement & Firmware',    category:'STR/Tech', frequency:'Quarterly',   lastDone:'Mar 1, 2026',  nextDue:'Jun 1, 2026',   daysUntilDue:21,  vendor:'In-House',          estCost:'SAR 80',    status:'Scheduled', statusType:'info' },
+  { id:'PPM-006', asset:'Water Tank',       property:'Villa 14B',       taskType:'Annual Cleaning & Treatment',       category:'Plumbing', frequency:'Annual',      lastDone:'Jun 10, 2025', nextDue:'Jun 10, 2026',  daysUntilDue:30,  vendor:'AquaClean',         estCost:'SAR 350',   status:'Due Soon',  statusType:'warning' },
+  { id:'PPM-007', asset:'Refrigerator',     property:'Villa 14B',       taskType:'Annual Coil Clean & Seal Check',    category:'Kitchen',  frequency:'Annual',      lastDone:'Dec 5, 2025',  nextDue:'Dec 5, 2026',   daysUntilDue:208, vendor:'Samsung Service',   estCost:'SAR 250',   status:'Scheduled', statusType:'info' },
+  { id:'PPM-008', asset:'Dishwasher',       property:'Villa 14B',       taskType:'Semi-Annual Descale & Inspect',     category:'Kitchen',  frequency:'Semi-Annual', lastDone:'Jan 22, 2026', nextDue:'Jul 22, 2026',  daysUntilDue:72,  vendor:'Bosch Service',     estCost:'SAR 180',   status:'Scheduled', statusType:'info' },
+  { id:'PPM-009', asset:'HVAC Filters',     property:'Office Unit 3A',  taskType:'Monthly Filter Replacement',        category:'HVAC',     frequency:'Monthly',     lastDone:'Apr 30, 2026', nextDue:'May 30, 2026',  daysUntilDue:19,  vendor:'In-House',          estCost:'SAR 120',   status:'Scheduled', statusType:'info' },
 ];
 
 // ─── Work Orders ──────────────────────────────────────────────────────────────

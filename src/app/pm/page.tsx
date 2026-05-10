@@ -17,7 +17,9 @@ import { STRBookings }       from '@/components/pm/STRBookings';
 import { STRPricing }        from '@/components/pm/STRPricing';
 import { STRCleaning }       from '@/components/pm/STRCleaning';
 import { Reports }           from '@/components/pm/Reports';
-import { PlaceholderScreen } from '@/components/pm/PlaceholderScreen';
+import { Tenants }           from '@/components/pm/Tenants';
+import { Leases }            from '@/components/pm/Leases';
+import { MaintenanceSchedule } from '@/components/pm/MaintenanceSchedule';
 
 const SCREENS: Record<string, React.ReactNode> = {
   dashboard:    <Dashboard />,
@@ -31,9 +33,9 @@ const SCREENS: Record<string, React.ReactNode> = {
   'str-pricing':  <STRPricing />,
   'str-cleaning': <STRCleaning />,
   reports:      <Reports />,
-  tenants:      <PlaceholderScreen title="Tenants" sub="28 tenants registered across portfolio · LTR and STR" />,
-  leases:       <PlaceholderScreen title="Leases" sub="24 active leases · 2 expiring in 60 days" />,
-  schedule:     <PlaceholderScreen title="Maintenance Schedule" sub="PPM schedules and upcoming planned maintenance" />,
+  tenants:      <Tenants />,
+  leases:       <Leases />,
+  schedule:     <MaintenanceSchedule />,
 };
 
 export default function PMConsolePage() {

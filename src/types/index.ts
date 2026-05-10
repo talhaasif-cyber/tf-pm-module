@@ -174,6 +174,64 @@ export interface WOTimelineStep {
   note: string;
 }
 
+// ─── Tenants ──────────────────────────────────────────────────────────────────
+export type TenantType = 'LTR Residential' | 'LTR Commercial' | 'STR Guest' | 'Owner-Occupied';
+
+export interface Tenant {
+  id: string;
+  name: string;
+  avatar: string;
+  phone: string;
+  email: string;
+  property: string;
+  unit: string;
+  type: TenantType;
+  typeTag: TagType;
+  moveIn: string;
+  balance: string;
+  balanceState: 'clear' | 'due' | 'overdue';
+  status: string;
+  statusType: TagType;
+}
+
+// ─── Leases ───────────────────────────────────────────────────────────────────
+export type LeaseStatus = 'Active' | 'Expiring Soon' | 'Renewal Sent' | 'Expired' | 'Terminated';
+
+export interface Lease {
+  id: string;
+  property: string;
+  tenant: string;
+  type: 'Residential' | 'Commercial';
+  startDate: string;
+  endDate: string;
+  monthlyRent: string;
+  deposit: string;
+  daysToExpiry: number;
+  renewalStatus: string;
+  status: LeaseStatus;
+  statusType: TagType;
+}
+
+// ─── PPM (Planned Preventive Maintenance) ────────────────────────────────────
+export type PPMFrequency = 'Monthly' | 'Quarterly' | 'Semi-Annual' | 'Annual';
+export type PPMStatus = 'Scheduled' | 'Due Soon' | 'Overdue' | 'Completed';
+
+export interface PPMTask {
+  id: string;
+  asset: string;
+  property: string;
+  taskType: string;
+  category: string;
+  frequency: PPMFrequency;
+  lastDone: string;
+  nextDue: string;
+  daysUntilDue: number;
+  vendor: string;
+  estCost: string;
+  status: PPMStatus;
+  statusType: TagType;
+}
+
 // ─── Owner Portal ─────────────────────────────────────────────────────────────
 export interface FinancialRow {
   name: string;
